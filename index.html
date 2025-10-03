@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertisseur Universel - Outil Pratique en Ligne</title>
+    <meta name="description" content="Convertisseur d'unités universel gratuit : longueur, poids, température, devise et plus. Outil simple et pratique pour vos conversions quotidiennes.">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            opacity: 0.9;
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 3rem 0;
+            text-align: center;
+            background-color: white;
+            margin-bottom: 2rem;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* AdSense Banners */
+        .ad-container {
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .ad-banner {
+            background-color: #f0f0f0;
+            border: 1px dashed #ccc;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .horizontal-ad {
+            width: 728px;
+            height: 90px;
+        }
+
+        .vertical-ad {
+            width: 300px;
+            height: 600px;
+        }
+
+        .square-ad {
+            width: 300px;
+            height: 250px;
+        }
+
+        /* Converter Tool */
+        .converter-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .converter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .converter-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .category-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 8px 16px;
+            border: none;
+            background-color: #e9ecef;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .category-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .converter-body {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-group label {
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .input-field {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .select-field {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .swap-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .swap-btn:hover {
+            background-color: var(--primary-dark);
+            transform: rotate(180deg);
+        }
+
+        .result {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 10px;
+            min-height: 40px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 3rem 0;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .converter-body {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .swap-btn {
+                align-self: center;
+                transform: rotate(90deg);
+            }
+            
+            .horizontal-ad {
+                width: 100%;
+                max-width: 468px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .category-selector {
+                justify-content: center;
+            }
+            
+            .converter-header {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i>📐</i>
+                    <span>Convertisseur Universel</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="#">Outils</a></li>
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Convertisseur d'Unités Universel</h1>
+            <p>Conversion instantanée entre différentes unités : longueur, poids, température, devise et bien plus encore. Simple, rapide et précis.</p>
+            
+            <!-- AdSense Banner -->
+            <div class="ad-container">
+                <div class="ad-banner horizontal-ad">
+                    [Espace publicitaire AdSense - 728x90]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Converter Tool -->
+        <section class="converter-container">
+            <div class="converter-header">
+                <h2 class="converter-title">Convertisseur</h2>
+                <div class="category-selector">
+                    <button class="category-btn active" data-category="length">Longueur</button>
+                    <button class="category-btn" data-category="weight">Poids</button>
+                    <button class="category-btn" data-category="temperature">Température</button>
+                    <button class="category-btn" data-category="currency">Devise</button>
+                    <button class="category-btn" data-category="area">Surface</button>
+                </div>
+            </div>
+            
+            <div class="converter-body">
+                <div class="input-group">
+                    <label for="from-value">De :</label>
+                    <input type="number" id="from-value" class="input-field" placeholder="Entrez la valeur" value="1">
+                    <select id="from-unit" class="select-field">
+                        <!-- Options will be populated by JavaScript -->
+                    </select>
+                </div>
+                
+                <button class="swap-btn" id="swap-units">⇄</button>
+                
+                <div class="input-group">
+                    <label for="to-value">À :</label>
+                    <div id="to-value" class="result">1</div>
+                    <select id="to-unit" class="select-field">
+                        <!-- Options will be populated by JavaScript -->
+                    </select>
+                </div>
+            </div>
+        </section>
+        
+        <!-- AdSense Banner -->
+        <div class="ad-container">
+            <div class="ad-banner horizontal-ad">
+                [Espace publicitaire AdSense - 728x90]
+            </div>
+        </div>
+        
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Pourquoi utiliser notre convertisseur ?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-title">Conversion Rapide</h3>
+                        <p>Obtenez des résultats instantanés sans délai d'attente.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3 class="feature-title">Interface Adaptative</h3>
+                        <p>Fonctionne parfaitement sur tous vos appareils.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔢</div>
+                        <h3 class="feature-title">Précis et Fiable</h3>
+                        <p>Calculs basés sur des données actualisées et précises.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🆓</div>
+                        <h3 class="feature-title">Gratuit à 100%</h3>
+                        <p>Aucun frais caché, utilisation illimitée gratuite.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- AdSense Banner -->
+        <div class="ad-container">
+            <div class="ad-banner square-ad">
+                [Espace publicitaire AdSense - 300x250]
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Convertisseur Universel</h3>
+                    <p>Votre outil de conversion en ligne préféré pour tous les besoins quotidiens.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Outils</h3>
+                    <ul>
+                        <li><a href="#">Convertisseur de longueur</a></li>
+                        <li><a href="#">Convertisseur de poids</a></li>
+                        <li><a href="#">Convertisseur de température</a></li>
+                        <li><a href="#">Convertisseur de devises</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Légal</h3>
+                    <ul>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Conditions d'utilisation</a></li>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#">Nous contacter</a></li>
+                        <li><a href="#">Signaler un problème</a></li>
+                        <li><a href="#">Suggestions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- AdSense Banner -->
+            <div class="ad-container">
+                <div class="ad-banner horizontal-ad">
+                    [Espace publicitaire AdSense - 728x90]
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Convertisseur Universel. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Unit conversion data
+        const conversionData = {
+            length: {
+                units: ["Mètre", "Centimètre", "Millimètre", "Kilomètre", "Pouce", "Pied", "Yard", "Mile"],
+                factors: {
+                    "Mètre": 1,
+                    "Centimètre": 100,
+                    "Millimètre": 1000,
+                    "Kilomètre": 0.001,
+                    "Pouce": 39.3701,
+                    "Pied": 3.28084,
+                    "Yard": 1.09361,
+                    "Mile": 0.000621371
+                }
+            },
+            weight: {
+                units: ["Kilogramme", "Gramme", "Milligramme", "Livre", "Once", "Tonne"],
+                factors: {
+                    "Kilogramme": 1,
+                    "Gramme": 1000,
+                    "Milligramme": 1000000,
+                    "Livre": 2.20462,
+                    "Once": 35.274,
+                    "Tonne": 0.001
+                }
+            },
+            temperature: {
+                units: ["Celsius", "Fahrenheit", "Kelvin"],
+                convert: function(from, to, value) {
+                    if (from === to) return value;
+                    
+                    // Convert to Celsius first
+                    let celsius;
+                    if (from === "Celsius") celsius = value;
+                    else if (from === "Fahrenheit") celsius = (value - 32) * 5/9;
+                    else if (from === "Kelvin") celsius = value - 273.15;
+                    
+                    // Convert from Celsius to target
+                    if (to === "Celsius") return celsius;
+                    else if (to === "Fahrenheit") return (celsius * 9/5) + 32;
+                    else if (to === "Kelvin") return celsius + 273.15;
+                }
+            },
+            currency: {
+                units: ["EUR", "USD", "GBP", "JPY", "CAD", "AUD", "CHF"],
+                // Note: In a real implementation, you would fetch live exchange rates
+                factors: {
+                    "EUR": 1,
+                    "USD": 1.08,
+                    "GBP": 0.85,
+                    "JPY": 157.34,
+                    "CAD": 1.46,
+                    "AUD": 1.64,
+                    "CHF": 0.96
+                }
+            },
+            area: {
+                units: ["Mètre carré", "Kilomètre carré", "Hectare", "Acre", "Pied carré", "Pouce carré"],
+                factors: {
+                    "Mètre carré": 1,
+                    "Kilomètre carré": 0.000001,
+                    "Hectare": 0.0001,
+                    "Acre": 0.000247105,
+                    "Pied carré": 10.7639,
+                    "Pouce carré": 1550
+                }
+            }
+        };
+
+        // DOM Elements
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const fromValueInput = document.getElementById('from-value');
+        const fromUnitSelect = document.getElementById('from-unit');
+        const toValueDisplay = document.getElementById('to-value');
+        const toUnitSelect = document.getElementById('to-unit');
+        const swapButton = document.getElementById('swap-units');
+
+        let currentCategory = 'length';
+
+        // Initialize the converter
+        function initConverter() {
+            loadCategory(currentCategory);
+            updateConversion();
+            
+            // Event Listeners
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    currentCategory = button.dataset.category;
+                    loadCategory(currentCategory);
+                });
+            });
+            
+            fromValueInput.addEventListener('input', updateConversion);
+            fromUnitSelect.addEventListener('change', updateConversion);
+            toUnitSelect.addEventListener('change', updateConversion);
+            swapButton.addEventListener('click', swapUnits);
+        }
+
+        // Load category units
+        function loadCategory(category) {
+            const data = conversionData[category];
+            
+            // Clear existing options
+            fromUnitSelect.innerHTML = '';
+            toUnitSelect.innerHTML = '';
+            
+            // Add new options
+            data.units.forEach(unit => {
+                const fromOption = document.createElement('option');
+                fromOption.value = unit;
+                fromOption.textContent = unit;
+                fromUnitSelect.appendChild(fromOption);
+                
+                const toOption = document.createElement('option');
+                toOption.value = unit;
+                toOption.textContent = unit;
+                toUnitSelect.appendChild(toOption);
+            });
+            
+            // Set default selections
+            if (data.units.length > 1) {
+                toUnitSelect.selectedIndex = 1;
+            }
+            
+            // Update conversion
+            updateConversion();
+        }
+
+        // Update conversion result
+        function updateConversion() {
+            const fromValue = parseFloat(fromValueInput.value) || 0;
+            const fromUnit = fromUnitSelect.value;
+            const toUnit = toUnitSelect.value;
+            const category = currentCategory;
+            
+            let result;
+            
+            if (category === 'temperature') {
+                result = conversionData.temperature.convert(fromUnit, toUnit, fromValue);
+            } else {
+                const fromFactor = conversionData[category].factors[fromUnit];
+                const toFactor = conversionData[category].factors[toUnit];
+                result = fromValue * (toFactor / fromFactor);
+            }
+            
+            // Format the result
+            toValueDisplay.textContent = formatNumber(result);
+        }
+
+        // Swap units
+        function swapUnits() {
+            const fromUnit = fromUnitSelect.value;
+            const toUnit = toUnitSelect.value;
+            
+            fromUnitSelect.value = toUnit;
+            toUnitSelect.value = fromUnit;
+            
+            updateConversion();
+        }
+
+        // Format number for display
+        function formatNumber(num) {
+            if (num === 0) return '0';
+            
+            // For very small numbers
+            if (Math.abs(num) < 0.0001) {
+                return num.toExponential(4);
+            }
+            
+            // For very large numbers
+            if (Math.abs(num) > 1000000) {
+                return num.toExponential(4);
+            }
+            
+            // For regular numbers
+            const rounded = Math.round(num * 100000) / 100000;
+            return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initConverter);
+    </script>
+</body>
+</html>
